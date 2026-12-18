@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>IRON PR | Gym & PR Deník</title>
+    <title>IRON PR | Gym & Výživový Deník</title>
     <style>
-        /* 1. DESIGN TOKENS & ČERVENO-ČERNÁ KARBONOVÁ TEXTURA POZADÍ */
         :root {
-            --bg-base: #0f1012;
-            --bg-card: rgba(18, 19, 21, 0.85);
-            --bg-card-elevated: #24262b;
-            --bg-input: #15171b;
+            --bg-base: #0d0e10;
+            --bg-card: rgba(19, 20, 23, 0.92);
+            --bg-card-elevated: #23252b;
+            --bg-input: #14161a;
             --red-primary: #e61919;
-            --red-dark: #990000;
+            --red-dark: #8f0000;
             --orange-accent: #ff5722;
-            --red-glow: rgba(230, 25, 25, 0.35);
+            --blue-water: #29b6f6;
+            --green-ok: #2ecc71;
             --text-main: #ffffff;
-            --text-muted: #a0a0aa;
+            --text-muted: #9e9ea8;
             --border-color: rgba(230, 25, 25, 0.35);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-            --ease-spring: cubic-bezier(0.25, 1.12, 0.4, 1);
         }
 
         * {
@@ -32,22 +31,21 @@
 
         body {
             background-color: var(--bg-base);
-            background-image: 
-                radial-gradient(circle at 50% 15%, rgba(238, 32, 32, 0.16) 0%, rgba(110, 4, 4, 0.08) 44%, rgba(0, 0, 0, 0.92) 100%),
-                linear-gradient(270deg, #100b0b 0%, rgba(30, 30, 38, 0.2) 25%, transparent 50%, rgba(30, 30, 38, 0.2) 75%, #100b0b 100%),
-                linear-gradient(180deg, #100b0b 0%, transparent 15%, transparent 85%, #100b0b 100%),
-                repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 10px),
-                repeating-linear-gradient(-45deg, rgba(230,25,25,0.015) 0px, rgba(230,25,25,0.015) 1px, transparent 1px, transparent 12px);
+            background-image:
+                radial-gradient(circle at 50% 10%, rgba(238, 32, 32, 0.18) 0%, rgba(110, 4, 4, 0.08) 45%, rgba(0, 0, 0, 0.94) 100%),
+                linear-gradient(270deg, #100b0b 0%, rgba(30, 30, 38, 0.22) 25%, transparent 50%, rgba(30, 30, 38, 0.22) 75%, #100b0b 100%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 2px, transparent 2px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(230,25,25,0.018) 0px, rgba(230,25,25,0.018) 1px, transparent 1px, transparent 12px);
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
-            padding-bottom: 60px;
+            padding-bottom: 64px;
         }
 
-        /* 2. HLAVIČKA A MOTIVAČNÍ LIŠTA */
+        /* HLAVIČKA */
         .app-header {
-            background: linear-gradient(180deg, rgba(30, 8, 8, 0.9) 0%, var(--bg-base) 100%);
-            padding: 18px 16px 14px;
+            background: linear-gradient(180deg, rgba(32, 8, 8, 0.95) 0%, rgba(13, 14, 16, 0.96) 100%);
+            padding: 16px 16px 14px;
             border-bottom: 1px solid var(--border-color);
             backdrop-filter: blur(12px);
             position: sticky;
@@ -63,59 +61,47 @@
         }
 
         .logo {
-            font-size: 1.35rem;
+            font-size: 1.38rem;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.6px;
             text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #fff 40%, #aaa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
-        .logo span {
-            color: var(--red-primary);
-            -webkit-text-fill-color: var(--red-primary);
-        }
+        .logo span { color: var(--red-primary); }
 
         .header-stats {
             display: flex;
-            gap: 12px;
+            gap: 8px;
         }
 
         .stat-badge {
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.12);
             padding: 5px 10px;
-            border-radius: 9px;
-            font-size: 0.75rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
             text-align: center;
         }
 
         .stat-badge span {
             display: block;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--red-primary);
         }
 
-        /* MOTIVAČNÍ LIŠTA S ČASOVAČEM */
+        /* MOTIVAČNÍ LIŠTA */
         .motivational-bar {
-            background: linear-gradient(90deg, rgba(230, 25, 25, 0.16) 0%, rgba(255, 87, 34, 0.08) 50%, rgba(230, 25, 25, 0.04) 100%);
-            border: 1px solid rgba(230, 25, 25, 0.4);
+            background: linear-gradient(90deg, rgba(230, 25, 25, 0.2) 0%, rgba(255, 87, 34, 0.09) 55%, rgba(230, 25, 25, 0.05) 100%);
+            border: 1px solid rgba(230, 25, 25, 0.45);
             border-radius: 12px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: border-color 0.2s, background-color 0.2s;
         }
 
-        .motivational-bar:active {
-            transform: scale(0.98);
-        }
+        .motivational-bar:active { transform: scale(0.985); }
 
         .motivation-header {
             display: flex;
@@ -130,30 +116,25 @@
             letter-spacing: 1px;
             color: var(--red-primary);
             font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 4px;
         }
 
         .motivation-timer {
             font-family: monospace;
             font-size: 0.75rem;
             color: var(--text-muted);
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.55);
             padding: 2px 6px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 5px;
         }
 
         .motivation-quote {
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             font-weight: 600;
             line-height: 1.35;
-            color: var(--text-main);
-            min-height: 2.3em;
+            min-height: 2.35em;
             display: flex;
             align-items: center;
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.22s ease, transform 0.22s ease;
         }
 
         .motivation-progress {
@@ -166,47 +147,45 @@
             transition: width 1s linear;
         }
 
-        /* 3. HLAVNÍ KONTEJNER A SWIPE LIŠTA PARTIÍ */
+        /* HLAVNÍ KONTEJNER */
         .content-container {
-            max-width: 520px;
+            max-width: 540px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 14px 16px;
         }
 
-        .section-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            font-weight: 800;
-            margin: 18px 0 10px 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
+        /* SWIPE LIŠTA PARTIÍ */
         .tabs-wrapper {
             position: sticky;
-            top: 76px;
+            top: 126px;
             z-index: 30;
-            background: rgba(15, 16, 18, 0.92);
+            background: rgba(13, 14, 16, 0.94);
             backdrop-filter: blur(10px);
             padding: 8px 0;
             border-bottom: 1px solid rgba(255,255,255,0.06);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .tabs-scroll {
+            position: relative;
             display: flex;
             gap: 8px;
             overflow-x: auto;
             scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding: 2px 4px;
+            padding: 2px 4px 6px;
         }
 
-        .tabs-scroll::-webkit-scrollbar {
-            display: none;
+        .tabs-scroll::-webkit-scrollbar { display: none; }
+
+        .tab-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 4px;
+            height: 3px;
+            background: var(--red-primary);
+            border-radius: 99px;
+            transition: transform 0.28s var(--ease-smooth), width 0.28s var(--ease-smooth);
+            pointer-events: none;
         }
 
         .tab-btn {
@@ -214,13 +193,11 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: var(--text-muted);
-            padding: 10px 16px;
+            padding: 9px 13px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,16 +207,14 @@
         .tab-btn.active {
             color: var(--text-main);
             border-color: var(--red-primary);
-            box-shadow: 0 0 15px rgba(230, 25, 25, 0.25);
-            background: rgba(230, 25, 25, 0.1);
+            background: rgba(230, 25, 25, 0.14);
         }
 
         .tab-count {
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.55);
             font-size: 0.7rem;
             padding: 2px 6px;
             border-radius: 10px;
-            font-weight: 700;
             color: var(--red-primary);
         }
 
@@ -248,7 +223,7 @@
             color: #fff;
         }
 
-        /* 4. SYMETRICKÁ MŘÍŽKA ČTVERCOVÝCH DLAŽDIC */
+        /* MŘÍŽKA ČTVERCOVÝCH DLAŽDIC */
         .tiles-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -258,65 +233,52 @@
         .tile-card {
             aspect-ratio: 1 / 1;
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 18px;
-            padding: 16px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.2s;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            transition: transform 0.25s var(--ease-smooth), border-color 0.2s;
         }
 
         .tile-card::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(230,25,25,0.06), transparent 70%);
+            background: linear-gradient(135deg, rgba(230,25,25,0.07), transparent 70%);
             pointer-events: none;
         }
 
-        .tile-card:hover {
-            border-color: rgba(230, 25, 25, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .tile-card:active {
-            transform: scale(0.97);
-        }
+        .tile-card:active { transform: scale(0.97); }
 
         .tile-icon-box {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: var(--bg-card-elevated);
             border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .tile-card:hover .tile-icon-box {
-            background: rgba(230, 25, 25, 0.2);
-            border-color: var(--red-primary);
+            font-weight: 800;
+            font-size: 0.8rem;
         }
 
         .tile-info h3 {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 800;
-            color: var(--text-main);
-            margin-top: 8px;
+            margin-top: 5px;
             line-height: 1.2;
         }
 
         .tile-info p {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
-            margin-top: 2px;
         }
 
         .badge-pr {
@@ -327,30 +289,64 @@
             color: #fff;
             padding: 3px 8px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 800;
         }
 
-        /* 5. ROZBALENÍ DLAŽDIC PŘES CELOU OBRAZOVKU (FLIP ANIMACE) */
+        .mini-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin: 6px 0;
+        }
+
+        .mini-bar-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        .section-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 800;
+            margin: 18px 0 10px 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* FLIP MODALY */
         .tile-expanded {
             position: fixed;
             inset: 0;
             z-index: 100;
             background: var(--bg-base);
-            padding: 24px 16px;
+            padding: 20px 16px 48px;
             overflow-y: auto;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s var(--ease-smooth);
+            transform: scale(0.95);
+            transition: opacity 0.25s var(--ease-smooth), transform 0.32s var(--ease-smooth);
         }
 
         .tile-expanded.active {
             opacity: 1;
             pointer-events: auto;
+            transform: scale(1);
         }
 
         .modal-content {
-            max-width: 500px;
+            max-width: 520px;
             margin: 0 auto;
         }
 
@@ -358,98 +354,176 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .close-btn {
             background: var(--bg-card-elevated);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
             font-size: 1.5rem;
+            cursor: pointer;
         }
 
-        /* 6. FORMULÁŘE A INPUTY */
-        .form-group {
-            margin-bottom: 16px;
-        }
+        /* FORMULÁŘE */
+        .form-group { margin-bottom: 12px; }
 
         .form-group label {
             display: block;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             color: var(--text-muted);
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
-        input, select, textarea {
+        input, select {
             width: 100%;
             background: var(--bg-input);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-main);
-            padding: 12px 14px;
+            color: #fff;
+            padding: 11px 12px;
             border-radius: 12px;
-            font-size: 1rem;
+            font-size: 0.96rem;
             outline: none;
-            transition: border-color 0.2s;
         }
 
-        input:focus {
-            border-color: var(--red-primary);
-        }
+        input:focus, select:focus { border-color: var(--red-primary); }
 
         .btn-primary {
             background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
             color: #fff;
             border: none;
-            padding: 14px 20px;
+            padding: 13px 18px;
             border-radius: 12px;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             width: 100%;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card-elevated);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.14);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        /* PRESETY DNE VE VÝŽIVĚ */
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preset-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .preset-btn:active { border-color: var(--red-primary); }
+
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            margin-bottom: 16px;
+        }
+
+        .macro-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .macro-card span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .macro-card strong {
+            display: block;
+            font-size: 0.96rem;
+            margin: 3px 0 6px;
+            color: #fff;
+        }
+
+        .water-quick {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .water-quick button {
+            flex: 1;
+            background: rgba(41, 182, 246, 0.14);
+            border: 1px solid rgba(41, 182, 246, 0.45);
+            color: #81d4fa;
+            padding: 10px 8px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .nutrition-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card-elevated);
+            padding: 11px 13px;
+            border-radius: 11px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--red-primary);
+            gap: 8px;
+        }
+
+        .nutrition-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        /* OŘEZÁVAČ FOTEK 4:3 */
+        .crop-box {
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            border: 2px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(0, 0, 0, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            box-shadow: 0 6px 20px rgba(230, 25, 25, 0.4);
-            transition: transform 0.1s, opacity 0.2s;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-
-        /* OŘEZÁVAČ FOTEK (4:3) */
-        .photo-area {
-            border: 2px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
             cursor: pointer;
-            margin-bottom: 16px;
-            background: rgba(0,0,0,0.3);
-            position: relative;
-            overflow: hidden;
+            margin-bottom: 10px;
         }
 
-        .photo-area:hover {
-            border-color: var(--red-primary);
-        }
-
-        .photo-preview {
-            max-width: 100%;
-            border-radius: 12px;
-            margin-top: 12px;
+        .crop-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: none;
+            transform-origin: center center;
         }
 
         /* GRAF VÁHY */
@@ -457,40 +531,18 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
-            padding: 16px;
+            padding: 14px;
             margin-top: 16px;
         }
 
         canvas {
-            width: 100% !important;
-            height: 180px !important;
-        }
-
-        /* SEZNAM VÝŽIVY */
-        .nutrition-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-card-elevated);
-            padding: 12px 14px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border-left: 3px solid var(--red-primary);
-        }
-
-        .nutrition-item button {
-            background: none;
-            border: none;
-            color: #ff5252;
-            cursor: pointer;
-            font-weight: 700;
-            padding: 4px;
+            width: 100%;
+            height: 180px;
+            display: block;
         }
     </style>
 </head>
 <body>
-
-    <!-- HLAVIČKA -->
     <header class="app-header">
         <div class="header-top">
             <div class="logo">IRON<span>PR</span></div>
@@ -499,14 +551,9 @@
                 <div class="stat-badge"><span id="statsPr">0 kg</span> Max PR</div>
             </div>
         </div>
-
-        <!-- MOTIVAČNÍ LIŠTA -->
         <div class="motivational-bar" onclick="nextMotivation()">
             <div class="motivation-header">
-                <span class="motivation-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                    Motivace pro tvůj trénink
-                </span>
+                <span class="motivation-label">Motivace (klepni pro další)</span>
                 <span class="motivation-timer" id="motoTimer">5:00</span>
             </div>
             <div class="motivation-quote" id="motoText">Žádné výmluvy, zvedej železo.</div>
@@ -514,43 +561,36 @@
         </div>
     </header>
 
-    <!-- HLAVNÍ OBSAH -->
-    <main class="content-container">
-
-        <!-- NAVIGAČNÍ LIŠTA PARTIÍ -->
+    <main class="content-container" id="swipeArea">
         <div class="tabs-wrapper">
-            <div class="tabs-scroll">
-                <button class="tab-btn active" onclick="switchPart('all')">
-                    Vše
-                    <span class="tab-count" id="countAll">0</span>
-                </button>
-                <button class="tab-btn" onclick="switchPart('ruce')">
-                    Ruce
-                    <span class="tab-count" id="countRuce">0</span>
-                </button>
-                <button class="tab-btn" onclick="switchPart('zada')">
-                    Záda
-                    <span class="tab-count" id="countZada">0</span>
-                </button>
-                <button class="tab-btn" onclick="switchPart('bricho')">
-                    Břicho
-                    <span class="tab-count" id="countBricho">0</span>
-                </button>
-                <button class="tab-btn" onclick="switchPart('nohy')">
-                    Nohy
-                    <span class="tab-count" id="countNohy">0</span>
-                </button>
+            <div class="tabs-scroll" id="tabsScroll">
+                <button class="tab-btn active" data-part="all" onclick="switchPart('all', this)">Vše <span class="tab-count" id="countAll">0</span></button>
+                <button class="tab-btn" data-part="ruce" onclick="switchPart('ruce', this)">Ruce <span class="tab-count" id="countRuce">0</span></button>
+                <button class="tab-btn" data-part="zada" onclick="switchPart('zada', this)">Záda <span class="tab-count" id="countZada">0</span></button>
+                <button class="tab-btn" data-part="bricho" onclick="switchPart('bricho', this)">Břicho <span class="tab-count" id="countBricho">0</span></button>
+                <button class="tab-btn" data-part="nohy" onclick="switchPart('nohy', this)">Nohy <span class="tab-count" id="countNohy">0</span></button>
+                <div class="tab-indicator" id="tabIndicator"></div>
             </div>
         </div>
 
-        <!-- DASHBOARD A DLAŽDICE -->
         <div class="tiles-grid">
-            
-            <!-- DLAŽDICE 1: TĚLESNÁ VÁHA & PROGRES -->
-            <div class="tile-card" onclick="openModal('weight-modal')">
-                <div class="tile-icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e61919" stroke-width="2"><path d="M18 6L6 18"/><path d="m6 6 12 12"/></svg>
+            <!-- DLAŽDICE 1: VÝŽIVA & CÍL DNE -->
+            <div class="tile-card" onclick="openModal('nutrition-modal', this)">
+                <div class="tile-icon-box" style="color: var(--orange-accent);">KCAL</div>
+                <div class="mini-bars">
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="tileCalBar" style="width:0%; background: var(--red-primary);"></div></div>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="tileWaterBar" style="width:0%; background: var(--blue-water);"></div></div>
                 </div>
+                <div class="tile-info">
+                    <p id="tileWaterText">Voda: 0 / 3500 ml</p>
+                    <h3 id="tileCalDisplay">0 / 3100 kcal</h3>
+                </div>
+                <span class="badge-pr" style="background: var(--orange-accent);" id="tileProteinBadge">0g P</span>
+            </div>
+
+            <!-- DLAŽDICE 2: TĚLESNÁ VÁHA & PROGRES -->
+            <div class="tile-card" onclick="openModal('weight-modal', this)">
+                <div class="tile-icon-box">KG</div>
                 <div class="tile-info">
                     <p>Tělesná hmotnost</p>
                     <h3 id="tileWeightDisplay">-- kg</h3>
@@ -558,121 +598,158 @@
                 <span class="badge-pr" id="tileWeightChange">Zapisuj</span>
             </div>
 
-            <!-- DLAŽDICE 2: VÝŽIVA A KALORIE -->
-            <div class="tile-card" onclick="openModal('nutrition-modal')">
-                <div class="tile-icon-box">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5722" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
-                </div>
-                <div class="tile-info">
-                    <p>Kalorie & Makra</p>
-                    <h3 id="tileCalDisplay">0 / 0 kcal</h3>
-                </div>
-                <span class="badge-pr" style="background:#ff5722">Makra</span>
-            </div>
-
             <!-- DLAŽDICE 3: PŘIDAT STROJ -->
-            <div class="tile-card" onclick="openAddMachine()">
-                <div class="tile-icon-box" style="background: var(--red-primary);">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </div>
+            <div class="tile-card" onclick="openAddMachine(this)">
+                <div class="tile-icon-box" style="background: var(--red-primary); font-size: 1.5rem; font-weight: 900;">+</div>
                 <div class="tile-info">
-                    <p>Tréninková jednotka</p>
+                    <p>Nový cvik / stroj</p>
                     <h3>Přidat stroj</h3>
                 </div>
             </div>
-
         </div>
 
-        <!-- SEKCE STROJŮ -->
         <h2 class="section-title">
             <span id="activeCategoryTitle">Všechny stroje</span>
             <span id="activeCount">0</span>
         </h2>
-        
-        <div class="tiles-grid" id="machinesGrid">
-            <!-- Zde se dynamicky vykreslují přidané stroje -->
-        </div>
-
+        <div class="tiles-grid" id="machinesGrid"></div>
     </main>
 
-    <!-- MODAL VÁHA A PROGRES -->
+    <!-- MODAL: VÝŽIVA, MAKRA, VLÁKNINA, CUKRY, VODA -->
+    <div id="nutrition-modal" class="tile-expanded">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Výživa & Cíl dne</h2>
+                <button class="close-btn" onclick="closeModal('nutrition-modal')">&times;</button>
+            </div>
+
+            <div class="preset-row">
+                <button class="preset-btn" onclick="applyDayPreset('rest')">Odpočinek<br><small>2700 kcal · 3.2 l</small></button>
+                <button class="preset-btn" onclick="applyDayPreset('train')">Trénink<br><small>3100 kcal · 3.5 l</small></button>
+                <button class="preset-btn" onclick="applyDayPreset('bulk')">Těžký objem<br><small>3550 kcal · 4.0 l</small></button>
+            </div>
+
+            <div class="macro-grid">
+                <div class="macro-card">
+                    <span>Kalorie</span>
+                    <strong id="sumCal">0 / 3100 kcal</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barCal" style="width:0%; background: var(--red-primary);"></div></div>
+                </div>
+                <div class="macro-card">
+                    <span>Bílkoviny / Proteiny</span>
+                    <strong id="sumProtein">0 / 170 g</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barProtein" style="width:0%; background: var(--orange-accent);"></div></div>
+                </div>
+                <div class="macro-card">
+                    <span>Sacharidy</span>
+                    <strong id="sumCarbs">0 / 360 g</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barCarbs" style="width:0%; background: #ffca28;"></div></div>
+                </div>
+                <div class="macro-card">
+                    <span>z toho Cukry</span>
+                    <strong id="sumSugar">0 / 70 g</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barSugar" style="width:0%; background: #ec407a;"></div></div>
+                </div>
+                <div class="macro-card">
+                    <span>Vláknina</span>
+                    <strong id="sumFiber">0 / 35 g</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barFiber" style="width:0%; background: var(--green-ok);"></div></div>
+                </div>
+                <div class="macro-card">
+                    <span>Tuky</span>
+                    <strong id="sumFat">0 / 102 g</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barFat" style="width:0%; background: #ab47bc;"></div></div>
+                </div>
+                <div class="macro-card" style="grid-column: span 2;">
+                    <span>Voda (pitný režim)</span>
+                    <strong id="sumWater">0 / 3500 ml</strong>
+                    <div class="mini-bar-track"><div class="mini-bar-fill" id="barWater" style="width:0%; background: var(--blue-water);"></div></div>
+                </div>
+            </div>
+
+            <div class="water-quick">
+                <button onclick="quickAddWater(250)">+ 250 ml vody</button>
+                <button onclick="quickAddWater(500)">+ 500 ml vody</button>
+                <button onclick="quickAddWater(-250)">- 250 ml</button>
+            </div>
+
+            <details style="margin-bottom:16px; background:var(--bg-card); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px;">
+                <summary style="cursor:pointer; font-weight:800; font-size:0.84rem; color:var(--text-main);">Přepsat denní cíle (kcal, makra, vláknina, voda)</summary>
+                <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; margin-top:12px;">
+                    <div class="form-group"><label>Cíl kcal</label><input type="number" id="targetCal"></div>
+                    <div class="form-group"><label>Cíl bílkoviny (g)</label><input type="number" id="targetProtein"></div>
+                    <div class="form-group"><label>Cíl sacharidy (g)</label><input type="number" id="targetCarbs"></div>
+                    <div class="form-group"><label>Cíl cukry (g)</label><input type="number" id="targetSugar"></div>
+                    <div class="form-group"><label>Cíl vláknina (g)</label><input type="number" id="targetFiber"></div>
+                    <div class="form-group"><label>Cíl tuky (g)</label><input type="number" id="targetFat"></div>
+                    <div class="form-group" style="grid-column: span 2;"><label>Cíl voda (ml)</label><input type="number" id="targetWater"></div>
+                </div>
+                <button class="btn-secondary" style="width:100%;" onclick="saveNutritionTargets()">Uložit nové cíle</button>
+            </details>
+
+            <h3 style="font-size:0.9rem; margin-bottom:10px;">Připsat jídlo / nápoj / doplněk</h3>
+            <div class="form-group">
+                <input type="text" id="foodName" placeholder="Název (např. Kuřecí s rýží, Protein, Voda...)">
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px;" class="form-group">
+                <input type="number" id="foodCal" placeholder="Kilokalorie (kcal)">
+                <input type="number" id="foodProtein" placeholder="Bílkoviny / Protein (g)">
+                <input type="number" id="foodCarbs" placeholder="Sacharidy (g)">
+                <input type="number" id="foodSugar" placeholder="z toho Cukry (g)">
+                <input type="number" id="foodFiber" placeholder="Vláknina (g)">
+                <input type="number" id="foodFat" placeholder="Tuky (g)">
+                <input type="number" id="foodWater" placeholder="Voda (ml)" style="grid-column: span 2;">
+            </div>
+            <button class="btn-primary" onclick="addNutritionEntry()">Připsat k dnešnímu příjmu</button>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:20px 0 10px;">
+                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:800; text-transform:uppercase;">Dnešní položky</span>
+                <button class="btn-secondary" onclick="clearTodayNutrition()">Vynulovat dnešek</button>
+            </div>
+            <div id="foodList"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: VÁHA -->
     <div id="weight-modal" class="tile-expanded">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Tělesná váha & Graf</h2>
                 <button class="close-btn" onclick="closeModal('weight-modal')">&times;</button>
             </div>
-
             <div class="form-group">
                 <label>Aktuální váha (kg)</label>
-                <input type="number" id="weightInput" step="0.1" placeholder="Např. 85.5">
+                <input type="number" id="weightInput" step="0.1" placeholder="Např. 82.0">
             </div>
-            <button class="btn-primary" onclick="addWeight()">Uložit záznam váhy</button>
-
+            <button class="btn-primary" onclick="addWeight()">Uložit váhu</button>
             <div class="chart-box">
-                <canvas id="weightChart"></canvas>
+                <canvas id="weightChart" width="480" height="180"></canvas>
             </div>
+            <div id="weightHistoryList" style="margin-top:16px;"></div>
         </div>
     </div>
 
-    <!-- MODAL VÝŽIVA & MAKRA -->
-    <div id="nutrition-modal" class="tile-expanded">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Kalorie & Cíle</h2>
-                <button class="close-btn" onclick="closeModal('nutrition-modal')">&times;</button>
-            </div>
-
-            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;">
-                <div class="form-group">
-                    <label>Cíl (kcal)</label>
-                    <input type="number" id="targetCal" value="2800">
-                </div>
-                <div class="form-group">
-                    <label>Bílkoviny cíl (g)</label>
-                    <input type="number" id="targetProtein" value="180">
-                </div>
-            </div>
-            <button class="btn-primary" style="margin-bottom:24px;" onclick="saveNutritionTargets()">Uložit denní cíle</button>
-
-            <hr style="border:0; height:1px; background:rgba(255,255,255,0.1); margin-bottom:24px;">
-
-            <h3>Zapsat dnešní příjem</h3>
-            <div class="form-group" style="margin-top:12px;">
-                <input type="text" id="foodName" placeholder="Název jídla nebo doplňku">
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;" class="form-group">
-                <input type="number" id="foodCal" placeholder="kcal">
-                <input type="number" id="foodProtein" placeholder="bílkoviny (g)">
-                <input type="number" id="foodCarbs" placeholder="sacharidy (g)">
-            </div>
-            <button class="btn-primary" onclick="addNutritionEntry()">Připsat k dnešnímu dni</button>
-
-            <div style="margin-top:32px;" id="foodList">
-                <!-- Seznam jídel -->
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL PŘIDÁNÍ ČI ÚPRAVA STROJE -->
+    <!-- MODAL: STROJ -->
     <div id="machine-modal" class="tile-expanded">
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="modalTitle">Nový stroj</h2>
                 <button class="close-btn" onclick="closeModal('machine-modal')">&times;</button>
             </div>
-
             <input type="hidden" id="editId">
 
-            <div class="photo-area" onclick="document.getElementById('fileInput').click()">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e61919" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <p>Klikni pro fotku stroje</p>
+            <div class="crop-box" onclick="document.getElementById('fileInput').click()">
+                <span id="cropPlaceholder">Klikni pro fotku stroje (4:3)</span>
+                <img id="imgPreview" alt="Náhled stroje">
                 <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="previewImage(this)">
-                <img id="imgPreview" class="photo-preview">
+            </div>
+            <div class="form-group">
+                <label>Přiblížení fotky</label>
+                <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1" oninput="updateZoom()">
             </div>
 
             <div class="form-group">
-                <label>Svalová partie</label>
+                <label>Partie</label>
                 <select id="machineCategory">
                     <option value="ruce">Ruce</option>
                     <option value="zada">Záda</option>
@@ -680,87 +757,80 @@
                     <option value="nohy">Nohy</option>
                 </select>
             </div>
-
             <div class="form-group">
                 <label>Název stroje / cviku</label>
-                <input type="text" id="machineName" placeholder="Např. Bicepsový zdvih na klace">
+                <input type="text" id="machineName" placeholder="Např. Horní kladka">
             </div>
-
             <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
-                <div class="form-group">
-                    <label>PR Váha (kg)</label>
-                    <input type="number" id="machinePr" step="0.5" placeholder="kg">
-                </div>
-                <div class="form-group">
-                    <label>Série</label>
-                    <input type="number" id="machineSets" placeholder="počet">
-                </div>
-                <div class="form-group">
-                    <label>Opakování</label>
-                    <input type="number" id="machineReps" placeholder="počet">
-                </div>
+                <div class="form-group"><label>PR (kg)</label><input type="number" id="machinePr" step="0.5"></div>
+                <div class="form-group"><label>Série</label><input type="number" id="machineSets"></div>
+                <div class="form-group"><label>Opakování</label><input type="number" id="machineReps"></div>
             </div>
-
-            <button class="btn-primary" onclick="saveMachine()">Uložit tréninkovou jednotku</button>
+            <button class="btn-primary" onclick="saveMachine()">Uložit stroj</button>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIKA -->
     <script>
+        const PARTS = ['all', 'ruce', 'zada', 'bricho', 'nohy'];
+        const PART_LABELS = {
+            all: 'Všechny stroje',
+            ruce: 'Ruce',
+            zada: 'Záda',
+            bricho: 'Břicho',
+            nohy: 'Nohy'
+        };
+
         const MOTIVATIONS = [
-            "Žádné výmluvy, prostě zvedej to posrané železo.",
-            "Tvoje tělo nezná limity, zná je jen tvoje hlava.",
-            "Bolest je jen slabost, která opouští tvoje tělo.",
-            "Chceš vypadat jako ostatní, nebo chceš vypadat jako král?",
-            "Každé jedno opakování tě dělí od tvého cíle.",
-            "Když nemůžeš, přidej. Svaly nerostou v komfortní zóně.",
-            "Forma se nedělá kecy, ale potem v gymu.",
-            "Zvedej víc, mluv míň. Dneska to roztrháš.",
-            "Tohle je tvoje svatyně. Soustřeď se.",
-            "Pokud to nebolí, nedáváš tomu dost.",
-            "Za pět měsíců si poděkuješ, že jsi dneska neuhnul.",
-            "Jsi silnější, než si tvoje hlava namlouvá.",
-            "Železo nemá emoce, prostě ho vytlač.",
-            "Nejhorší trénink je ten, který jsi vynechal.",
-            "Buduj postavu, za kterou se nebudeš muset stydět.",
-            "Disciplina porazí motivaci každý jeden den.",
-            "Méně řečí, více kotoučů na ose.",
-            "Tvoje svaly ti neodpustí, pokud jim nedáš zabrat.",
-            "Dneska položíš základ pro zítřejší dominanci.",
-            "Tlak na činku je tlak na tvůj vlastní růst."
+            'Žádné výmluvy, zvedej železo.',
+            'Každé opakování se počítá.',
+            'Disciplína porazí náladu.',
+            'Přidej kotouč a drž formu.',
+            'Dneska makáš na zítřejší PR.',
+            'Jídlo, voda, těžká série.'
         ];
 
+        const DEFAULT_NUTRITION = {
+            targetCal: 3100,
+            targetProtein: 170,
+            targetCarbs: 360,
+            targetSugar: 70,
+            targetFiber: 35,
+            targetFat: 102,
+            targetWater: 3500,
+            history: []
+        };
+
+        let savedNutrition = JSON.parse(localStorage.getItem('ironpr_nutrition_v2')) || {};
         let state = {
-            machines: JSON.parse(localStorage.getItem('gym_machines')) || [],
-            weights: JSON.parse(localStorage.getItem('gym_weights')) || [],
-            nutrition: JSON.parse(localStorage.getItem('gym_nutrition')) || {
-                targetCal: 2800,
-                targetProtein: 180,
-                history: []
-            },
+            machines: JSON.parse(localStorage.getItem('ironpr_machines')) || [],
+            weights: JSON.parse(localStorage.getItem('ironpr_weights')) || [],
+            nutrition: { ...DEFAULT_NUTRITION, ...savedNutrition },
             currentPart: 'all',
             motoIndex: 0,
             motoTime: 300
         };
 
         window.onload = () => {
-            initMotivationalBar();
+            initMotivation();
+            initSwipe();
+            updateIndicator();
             renderDashboard();
             renderMachines();
             renderNutrition();
             renderWeightChart();
         };
 
-        // --- MOTIVACE ---
-        function initMotivationalBar() {
-            updateMotoUI();
+        function initMotivation() {
+            updateMotivationText();
             setInterval(() => {
                 state.motoTime--;
-                if(state.motoTime <= 0) {
+                if (state.motoTime <= 0) {
                     nextMotivation();
                 } else {
-                    document.getElementById('motoTimer').textContent = formatTime(state.motoTime);
-                    document.getElementById('motoProgress').style.width = ((300 - state.motoTime)/300)*100 + "%";
+                    const m = Math.floor(state.motoTime / 60);
+                    const s = state.motoTime % 60;
+                    document.getElementById('motoTimer').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+                    document.getElementById('motoProgress').style.width = `${((300 - state.motoTime) / 300) * 100}%`;
                 }
             }, 1000);
         }
@@ -768,269 +838,424 @@
         function nextMotivation() {
             state.motoIndex = (state.motoIndex + 1) % MOTIVATIONS.length;
             state.motoTime = 300;
-            updateMotoUI();
+            updateMotivationText();
         }
 
-        function updateMotoUI() {
+        function updateMotivationText() {
             const el = document.getElementById('motoText');
             el.style.opacity = 0;
-            el.style.transform = "translateY(5px)";
             setTimeout(() => {
                 el.textContent = MOTIVATIONS[state.motoIndex];
                 el.style.opacity = 1;
-                el.style.transform = "translateY(0)";
-            }, 200);
+            }, 160);
         }
 
-        function formatTime(sec) {
-            const m = Math.floor(sec/60);
-            const s = sec % 60;
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
-        }
-
-        // --- NAVIGACE PARTIÍ ---
-        function switchPart(part) {
+        function switchPart(part, btnEl) {
             state.currentPart = part;
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            const active = btnEl || document.querySelector(`.tab-btn[data-part="${part}"]`);
+            if (active) active.classList.add('active');
+            updateIndicator();
             renderMachines();
         }
 
-        // --- MODALS ---
-        function openModal(id) {
-            document.getElementById(id).classList.add('active');
+        function updateIndicator() {
+            const active = document.querySelector('.tab-btn.active');
+            const indicator = document.getElementById('tabIndicator');
+            if (!active || !indicator) return;
+            indicator.style.width = `${active.offsetWidth}px`;
+            indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+        }
+
+        function initSwipe() {
+            const area = document.getElementById('swipeArea');
+            let startX = 0;
+            let startY = 0;
+
+            area.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+
+            area.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    const idx = PARTS.indexOf(state.currentPart);
+                    const nextIdx = dx < 0
+                        ? Math.min(PARTS.length - 1, idx + 1)
+                        : Math.max(0, idx - 1);
+                    switchPart(PARTS[nextIdx]);
+                }
+            }, { passive: true });
+        }
+
+        function openModal(id, originEl) {
+            const modal = document.getElementById(id);
+            if (originEl) {
+                const rect = originEl.getBoundingClientRect();
+                modal.style.transformOrigin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
+            }
+            modal.classList.add('active');
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
         }
 
-        function openAddMachine() {
-            document.getElementById('editId').value = "";
-            document.getElementById('modalTitle').textContent = "Nový stroj";
-            document.getElementById('machineName').value = "";
-            document.getElementById('machinePr').value = "";
-            document.getElementById('machineSets').value = "";
-            document.getElementById('machineReps').value = "";
+        function openAddMachine(originEl) {
+            document.getElementById('editId').value = '';
+            document.getElementById('modalTitle').textContent = 'Nový stroj';
+            document.getElementById('machineName').value = '';
+            document.getElementById('machinePr').value = '';
+            document.getElementById('machineSets').value = '';
+            document.getElementById('machineReps').value = '';
+            document.getElementById('machineCategory').value = state.currentPart === 'all' ? 'ruce' : state.currentPart;
             document.getElementById('imgPreview').style.display = 'none';
-            openModal('machine-modal');
+            document.getElementById('cropPlaceholder').style.display = 'block';
+            document.getElementById('zoomRange').value = 1;
+            openModal('machine-modal', originEl);
         }
 
         function previewImage(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const preview = document.getElementById('imgPreview');
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                }
-                reader.readAsDataURL(input.files[0]);
-            }
+            if (!input.files || !input.files[0]) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.getElementById('imgPreview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                document.getElementById('cropPlaceholder').style.display = 'none';
+                updateZoom();
+            };
+            reader.readAsDataURL(input.files[0]);
         }
 
-        // --- LOGIKA STROJŮ ---
+        function updateZoom() {
+            const zoom = document.getElementById('zoomRange').value;
+            document.getElementById('imgPreview').style.transform = `scale(${zoom})`;
+        }
+
         function saveMachine() {
             const id = document.getElementById('editId').value;
-            const name = document.getElementById('machineName').value;
+            const name = document.getElementById('machineName').value.trim();
+            if (!name) return alert('Zadej název stroje');
+
             const pr = parseFloat(document.getElementById('machinePr').value) || 0;
-            const sets = document.getElementById('machineSets').value;
-            const reps = document.getElementById('machineReps').value;
+            const sets = document.getElementById('machineSets').value || '-';
+            const reps = document.getElementById('machineReps').value || '-';
             const category = document.getElementById('machineCategory').value;
-            const img = document.getElementById('imgPreview').src.startsWith('data') ? document.getElementById('imgPreview').src : null;
+            const previewSrc = document.getElementById('imgPreview').src;
+            const img = previewSrc && previewSrc.startsWith('data:') ? previewSrc : null;
 
-            if(!name) return alert("Zadej název stroje");
-
-            if(id) {
+            if (id) {
                 const idx = state.machines.findIndex(m => m.id === id);
-                if(idx !== -1) {
-                    state.machines[idx] = { id, name, pr, sets, reps, category, img };
+                if (idx !== -1) {
+                    state.machines[idx] = { id, name, pr, sets, reps, category, img: img || state.machines[idx].img };
                 }
             } else {
-                state.machines.push({
-                    id: Date.now().toString(),
-                    name, pr, sets, reps, category, img
-                });
+                state.machines.push({ id: Date.now().toString(), name, pr, sets, reps, category, img });
             }
 
-            localStorage.setItem('gym_machines', JSON.stringify(state.machines));
+            localStorage.setItem('ironpr_machines', JSON.stringify(state.machines));
             closeModal('machine-modal');
             renderDashboard();
             renderMachines();
         }
 
-        function deleteMachine(id) {
-            state.machines = state.machines.filter(m => m.id !== id);
-            localStorage.setItem('gym_machines', JSON.stringify(state.machines));
-            renderDashboard();
-            renderMachines();
-        }
-
-        function editMachine(id) {
+        function editMachine(id, originEl) {
             const m = state.machines.find(x => x.id === id);
-            if(!m) return;
-
+            if (!m) return;
             document.getElementById('editId').value = m.id;
-            document.getElementById('modalTitle').textContent = "Úprava stroje";
+            document.getElementById('modalTitle').textContent = 'Upravit stroj';
             document.getElementById('machineName').value = m.name;
             document.getElementById('machinePr').value = m.pr;
             document.getElementById('machineSets').value = m.sets;
             document.getElementById('machineReps').value = m.reps;
             document.getElementById('machineCategory').value = m.category;
-
-            if(m.img) {
+            document.getElementById('zoomRange').value = 1;
+            if (m.img) {
                 document.getElementById('imgPreview').src = m.img;
                 document.getElementById('imgPreview').style.display = 'block';
+                document.getElementById('cropPlaceholder').style.display = 'none';
             } else {
                 document.getElementById('imgPreview').style.display = 'none';
+                document.getElementById('cropPlaceholder').style.display = 'block';
             }
+            openModal('machine-modal', originEl);
+        }
 
-            openModal('machine-modal');
+        function deleteMachine(id) {
+            state.machines = state.machines.filter(m => m.id !== id);
+            localStorage.setItem('ironpr_machines', JSON.stringify(state.machines));
+            renderDashboard();
+            renderMachines();
         }
 
         function renderDashboard() {
             const total = state.machines.length;
             const maxPr = total > 0 ? Math.max(...state.machines.map(m => m.pr)) : 0;
-            
             document.getElementById('statsMachines').textContent = total;
-            document.getElementById('statsPr').textContent = maxPr + " kg";
-
-            // Počty pro karty
+            document.getElementById('statsPr').textContent = `${maxPr} kg`;
             document.getElementById('countAll').textContent = total;
-            document.getElementById('countRuce').textContent = state.machines.filter(x => x.category === 'ruce').length;
-            document.getElementById('countZada').textContent = state.machines.filter(x => x.category === 'zada').length;
-            document.getElementById('countBricho').textContent = state.machines.filter(x => x.category === 'bricho').length;
-            document.getElementById('countNohy').textContent = state.machines.filter(x => x.category === 'nohy').length;
+            document.getElementById('countRuce').textContent = state.machines.filter(m => m.category === 'ruce').length;
+            document.getElementById('countZada').textContent = state.machines.filter(m => m.category === 'zada').length;
+            document.getElementById('countBricho').textContent = state.machines.filter(m => m.category === 'bricho').length;
+            document.getElementById('countNohy').textContent = state.machines.filter(m => m.category === 'nohy').length;
         }
 
         function renderMachines() {
             const grid = document.getElementById('machinesGrid');
-            grid.innerHTML = "";
+            grid.innerHTML = '';
+            document.getElementById('activeCategoryTitle').textContent = PART_LABELS[state.currentPart];
 
-            const filtered = state.currentPart === 'all' ? state.machines : state.machines.filter(x => x.category === state.currentPart);
-            document.getElementById('activeCount').textContent = filtered.length;
+            const list = state.currentPart === 'all'
+                ? state.machines
+                : state.machines.filter(m => m.category === state.currentPart);
+            document.getElementById('activeCount').textContent = list.length;
 
-            filtered.forEach(m => {
+            list.forEach(m => {
                 const card = document.createElement('div');
                 card.className = 'tile-card';
-                card.style.aspectRatio = '1/1';
+                card.onclick = () => editMachine(m.id, card);
                 card.innerHTML = `
-                    <span class="badge-pr">PR: ${m.pr} kg</span>
-                    <div style="flex-grow:1; display:flex; align-items:center; justify-content:center;">
-                        ${m.img ? `<img src="${m.img}" style="width:100%; height:120px; object-fit:cover; border-radius:10px;">` : `<div class="tile-icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e61919" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>`}
+                    <span class="badge-pr">PR ${m.pr} kg</span>
+                    <div style="flex:1; display:flex; align-items:center; justify-content:center; margin-top:14px;">
+                        ${m.img
+                            ? `<img src="${m.img}" style="width:100%; height:92px; object-fit:cover; border-radius:10px;">`
+                            : `<div class="tile-icon-box">${m.category.slice(0, 2).toUpperCase()}</div>`}
                     </div>
-                    <div class="tile-info" style="margin-top:auto;">
-                        <p>${m.sets}x${m.reps}</p>
+                    <div class="tile-info">
+                        <p>${m.sets} × ${m.reps}</p>
                         <h3>${m.name}</h3>
                     </div>
-                    <div style="display:flex; justify-content:center; gap:8px; margin-top:8px;">
-                        <button onclick="event.stopPropagation(); editMachine('${m.id}')" style="background:var(--bg-card-elevated); border:1px solid var(--border-color); color:#fff; border-radius:6px; padding:4px 8px; font-size:0.75rem;">Upravit</button>
-                        <button onclick="event.stopPropagation(); deleteMachine('${m.id}')" style="background:none; border:none; color:#ff5252; font-size:0.75rem;">Smazat</button>
+                    <div style="display:flex; justify-content:flex-end; margin-top:5px;">
+                        <button class="btn-secondary" onclick="event.stopPropagation(); deleteMachine('${m.id}')">Smazat</button>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // --- LOGIKA VÁHY ---
+        /* VÁHA */
         function addWeight() {
             const val = parseFloat(document.getElementById('weightInput').value);
-            if(!val) return;
-            state.weights.push({ date: new Date().toLocaleDateString('cs-CZ'), weight: val });
-            localStorage.setItem('gym_weights', JSON.stringify(state.weights));
-            renderDashboard();
+            if (!val) return;
+            state.weights.push({ id: Date.now(), date: new Date().toLocaleDateString('cs-CZ'), weight: val });
+            localStorage.setItem('ironpr_weights', JSON.stringify(state.weights));
+            document.getElementById('weightInput').value = '';
             renderWeightChart();
-            document.getElementById('weightInput').value = "";
+        }
+
+        function deleteWeight(id) {
+            state.weights = state.weights.filter(w => w.id !== id);
+            localStorage.setItem('ironpr_weights', JSON.stringify(state.weights));
+            renderWeightChart();
         }
 
         function renderWeightChart() {
             const display = document.getElementById('tileWeightDisplay');
-            const change = document.getElementById('tileWeightChange');
-            if(state.weights.length > 0) {
-                const last = state.weights[state.weights.length - 1];
-                display.textContent = last.weight + " kg";
-                if(state.weights.length > 1) {
-                    const diff = (last.weight - state.weights[0].weight).toFixed(1);
-                    change.textContent = (diff > 0 ? "+" : "") + diff + " kg";
-                    change.style.background = "#ff5722";
-                }
-            }
-            drawCanvas();
-        }
+            const badge = document.getElementById('tileWeightChange');
+            const historyBox = document.getElementById('weightHistoryList');
 
-        function drawCanvas() {
+            if (state.weights.length > 0) {
+                const last = state.weights[state.weights.length - 1];
+                display.textContent = `${last.weight} kg`;
+                if (state.weights.length > 1) {
+                    const diff = (last.weight - state.weights[0].weight).toFixed(1);
+                    badge.textContent = `${diff > 0 ? '+' : ''}${diff} kg`;
+                } else {
+                    badge.textContent = '1. záznam';
+                }
+            } else {
+                display.textContent = '-- kg';
+                badge.textContent = 'Zapisuj';
+            }
+
+            historyBox.innerHTML = state.weights.slice().reverse().map(w => `
+                <div class="nutrition-item">
+                    <div><strong>${w.weight} kg</strong> <span style="font-size:0.75rem; color:var(--text-muted);">(${w.date})</span></div>
+                    <button class="btn-secondary" onclick="deleteWeight(${w.id})">&times;</button>
+                </div>
+            `).join('');
+
             const canvas = document.getElementById('weightChart');
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if(state.weights.length < 2) return;
+            if (state.weights.length < 2) return;
+
+            const vals = state.weights.map(w => w.weight);
+            const min = Math.min(...vals) - 1;
+            const max = Math.max(...vals) + 1;
+            const stepX = canvas.width / (state.weights.length - 1);
 
             ctx.beginPath();
             ctx.strokeStyle = '#e61919';
             ctx.lineWidth = 3;
-
-            const xStep = canvas.width / (state.weights.length - 1);
-            const weights = state.weights.map(w => w.weight);
-            const min = Math.min(...weights) - 1;
-            const max = Math.max(...weights) + 1;
-
             state.weights.forEach((w, i) => {
-                const x = i * xStep;
-                const y = canvas.height - ((w.weight - min) / (max - min)) * canvas.height;
-                if(i === 0) ctx.moveTo(x, y);
+                const x = i * stepX;
+                const y = canvas.height - 16 - ((w.weight - min) / (max - min)) * (canvas.height - 32);
+                if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             });
             ctx.stroke();
         }
 
-        // --- VÝŽIVA ---
+        /* VÝŽIVA */
+        function persistNutrition() {
+            localStorage.setItem('ironpr_nutrition_v2', JSON.stringify(state.nutrition));
+        }
+
+        function applyDayPreset(type) {
+            const presets = {
+                rest:  { targetCal: 2700, targetProtein: 170, targetCarbs: 300, targetSugar: 60, targetFiber: 35, targetFat: 92,  targetWater: 3250 },
+                train: { targetCal: 3100, targetProtein: 170, targetCarbs: 360, targetSugar: 70, targetFiber: 35, targetFat: 102, targetWater: 3500 },
+                bulk:  { targetCal: 3550, targetProtein: 175, targetCarbs: 485, targetSugar: 85, targetFiber: 35, targetFat: 98,  targetWater: 4000 }
+            };
+            Object.assign(state.nutrition, presets[type]);
+            persistNutrition();
+            renderNutrition();
+        }
+
         function saveNutritionTargets() {
-            state.nutrition.targetCal = document.getElementById('targetCal').value;
-            state.nutrition.targetProtein = document.getElementById('targetProtein').value;
-            localStorage.setItem('gym_nutrition', JSON.stringify(state.nutrition));
+            state.nutrition.targetCal = Number(document.getElementById('targetCal').value) || 0;
+            state.nutrition.targetProtein = Number(document.getElementById('targetProtein').value) || 0;
+            state.nutrition.targetCarbs = Number(document.getElementById('targetCarbs').value) || 0;
+            state.nutrition.targetSugar = Number(document.getElementById('targetSugar').value) || 0;
+            state.nutrition.targetFiber = Number(document.getElementById('targetFiber').value) || 0;
+            state.nutrition.targetFat = Number(document.getElementById('targetFat').value) || 0;
+            state.nutrition.targetWater = Number(document.getElementById('targetWater').value) || 0;
+            persistNutrition();
             renderNutrition();
         }
 
         function addNutritionEntry() {
-            const name = document.getElementById('foodName').value || "Jídlo";
-            const cal = parseInt(document.getElementById('foodCal').value) || 0;
-            const protein = parseInt(document.getElementById('foodProtein').value) || 0;
-            const carbs = parseInt(document.getElementById('foodCarbs').value) || 0;
+            const name = document.getElementById('foodName').value.trim() || 'Jídlo / doplněk';
+            const cal = Number(document.getElementById('foodCal').value) || 0;
+            const protein = Number(document.getElementById('foodProtein').value) || 0;
+            const carbs = Number(document.getElementById('foodCarbs').value) || 0;
+            const sugar = Number(document.getElementById('foodSugar').value) || 0;
+            const fiber = Number(document.getElementById('foodFiber').value) || 0;
+            const fat = Number(document.getElementById('foodFat').value) || 0;
+            const water = Number(document.getElementById('foodWater').value) || 0;
 
-            state.nutrition.history.push({ id: Date.now(), name, cal, protein, carbs });
-            localStorage.setItem('gym_nutrition', JSON.stringify(state.nutrition));
+            if (!cal && !protein && !carbs && !sugar && !fiber && !fat && !water) return;
 
-            document.getElementById('foodName').value = "";
-            document.getElementById('foodCal').value = "";
-            document.getElementById('foodProtein').value = "";
-            document.getElementById('foodCarbs').value = "";
+            state.nutrition.history.unshift({
+                id: Date.now(),
+                name, cal, protein, carbs, sugar, fiber, fat, water
+            });
+            persistNutrition();
 
+            ['foodName', 'foodCal', 'foodProtein', 'foodCarbs', 'foodSugar', 'foodFiber', 'foodFat', 'foodWater'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            renderNutrition();
+        }
+
+        function quickAddWater(ml) {
+            state.nutrition.history.unshift({
+                id: Date.now(),
+                name: ml > 0 ? `Voda (+${ml} ml)` : `Úprava vody (${ml} ml)`,
+                cal: 0, protein: 0, carbs: 0, sugar: 0, fiber: 0, fat: 0,
+                water: ml
+            });
+            persistNutrition();
+            renderNutrition();
+        }
+
+        function adjustEntry(id, deltaCal) {
+            const item = state.nutrition.history.find(x => x.id === id);
+            if (!item) return;
+            item.cal = Math.max(0, (Number(item.cal) || 0) + deltaCal);
+            persistNutrition();
             renderNutrition();
         }
 
         function removeFood(id) {
             state.nutrition.history = state.nutrition.history.filter(x => x.id !== id);
-            localStorage.setItem('gym_nutrition', JSON.stringify(state.nutrition));
+            persistNutrition();
             renderNutrition();
         }
 
-        function renderNutrition() {
-            document.getElementById('targetCal').value = state.nutrition.targetCal;
-            document.getElementById('targetProtein').value = state.nutrition.targetProtein;
+        function clearTodayNutrition() {
+            state.nutrition.history = [];
+            persistNutrition();
+            renderNutrition();
+        }
 
-            const consumedCal = state.nutrition.history.reduce((a, b) => a + Number(b.cal), 0);
-            document.getElementById('tileCalDisplay').textContent = `${consumedCal} / ${state.nutrition.targetCal} kcal`;
+        function pct(val, target) {
+            if (!target || target <= 0) return 0;
+            return Math.min(100, Math.max(0, Math.round((val / target) * 100)));
+        }
+
+        function renderNutrition() {
+            const n = state.nutrition;
+            document.getElementById('targetCal').value = n.targetCal;
+            document.getElementById('targetProtein').value = n.targetProtein;
+            document.getElementById('targetCarbs').value = n.targetCarbs;
+            document.getElementById('targetSugar').value = n.targetSugar;
+            document.getElementById('targetFiber').value = n.targetFiber;
+            document.getElementById('targetFat').value = n.targetFat;
+            document.getElementById('targetWater').value = n.targetWater;
+
+            const sum = (key) => n.history.reduce((acc, x) => acc + (Number(x[key]) || 0), 0);
+            const cal = sum('cal');
+            const protein = sum('protein');
+            const carbs = sum('carbs');
+            const sugar = sum('sugar');
+            const fiber = sum('fiber');
+            const fat = sum('fat');
+            const water = Math.max(0, sum('water'));
+
+            document.getElementById('tileCalDisplay').textContent = `${cal} / ${n.targetCal} kcal`;
+            document.getElementById('tileWaterText').textContent = `Voda: ${water} / ${n.targetWater} ml`;
+            document.getElementById('tileProteinBadge').textContent = `${protein}g P`;
+            document.getElementById('tileCalBar').style.width = `${pct(cal, n.targetCal)}%`;
+            document.getElementById('tileWaterBar').style.width = `${pct(water, n.targetWater)}%`;
+
+            document.getElementById('sumCal').textContent = `${cal} / ${n.targetCal} kcal`;
+            document.getElementById('sumProtein').textContent = `${protein} / ${n.targetProtein} g`;
+            document.getElementById('sumCarbs').textContent = `${carbs} / ${n.targetCarbs} g`;
+            document.getElementById('sumSugar').textContent = `${sugar} / ${n.targetSugar} g`;
+            document.getElementById('sumFiber').textContent = `${fiber} / ${n.targetFiber} g`;
+            document.getElementById('sumFat').textContent = `${fat} / ${n.targetFat} g`;
+            document.getElementById('sumWater').textContent = `${water} / ${n.targetWater} ml`;
+
+            document.getElementById('barCal').style.width = `${pct(cal, n.targetCal)}%`;
+            document.getElementById('barProtein').style.width = `${pct(protein, n.targetProtein)}%`;
+            document.getElementById('barCarbs').style.width = `${pct(carbs, n.targetCarbs)}%`;
+            document.getElementById('barSugar').style.width = `${pct(sugar, n.targetSugar)}%`;
+            document.getElementById('barFiber').style.width = `${pct(fiber, n.targetFiber)}%`;
+            document.getElementById('barFat').style.width = `${pct(fat, n.targetFat)}%`;
+            document.getElementById('barWater').style.width = `${pct(water, n.targetWater)}%`;
 
             const list = document.getElementById('foodList');
-            list.innerHTML = "";
-            state.nutrition.history.forEach(item => {
-                list.innerHTML += `
-                    <div class="nutrition-item">
-                        <div>
-                            <strong>${item.name}</strong><br>
-                            <span style="font-size:0.75rem; color:var(--text-muted);">${item.cal} kcal | Bílkoviny: ${item.protein}g</span>
-                        </div>
-                        <button onclick="removeFood(${item.id})">Smazat</button>
+            list.innerHTML = '';
+            n.history.forEach(item => {
+                const details = [
+                    item.cal ? `${item.cal} kcal` : '',
+                    item.protein ? `P ${item.protein}g` : '',
+                    item.carbs ? `S ${item.carbs}g` : '',
+                    item.sugar ? `Cukry ${item.sugar}g` : '',
+                    item.fiber ? `Vláknina ${item.fiber}g` : '',
+                    item.fat ? `T ${item.fat}g` : '',
+                    item.water ? `Voda ${item.water}ml` : ''
+                ].filter(Boolean).join(' · ');
+
+                const row = document.createElement('div');
+                row.className = 'nutrition-item';
+                row.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span style="font-size:0.74rem; color:var(--text-muted);">${details || '0'}</span>
+                    </div>
+                    <div class="nutrition-actions">
+                        ${item.cal ? `<button class="btn-secondary" onclick="adjustEntry(${item.id}, 100)">+100</button>` : ''}
+                        ${item.cal ? `<button class="btn-secondary" onclick="adjustEntry(${item.id}, -100)">-100</button>` : ''}
+                        <button class="btn-secondary" onclick="removeFood(${item.id})">&times;</button>
                     </div>
                 `;
+                list.appendChild(row);
             });
         }
     </script>
